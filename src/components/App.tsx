@@ -35,18 +35,27 @@ const App = () => {
     SVGInject(document.querySelectorAll("img.svg-inject"));
   }, []);
 
+  // keep one Audio per clip, so pauseAudio stops the clip that is actually playing
+  const audioClipsRef = useRef<{ [clip: string]: HTMLAudioElement }>({});
+  const getAudio = (clip: string) => {
+    if (!audioClipsRef.current[clip]) {
+      audioClipsRef.current[clip] = new Audio(clip);
+    }
+    return audioClipsRef.current[clip];
+  };
+
   const pauseAudio = (clip: string) => {
-    const audioPause = new Audio(clip);
+    const audioPause = getAudio(clip);
     // pause then reset
     audioPause.pause();
     audioPause.currentTime = 0;
   };
 
   const playAudio = (clip: string) => {
-    const audioPlay = new Audio(clip);
-    // reset then play
+    const audioPlay = getAudio(clip);
+    // reset then play (ignore the error when pauseAudio interrupts a clip before it starts)
     audioPlay.currentTime = 0;
-    audioPlay.play();
+    audioPlay.play().catch(() => {});
   };
 
   const beeDetails = [
