@@ -1,10 +1,7 @@
 import reloadSfx from "../assets/sound/reload.mp3";
+import { playAudio } from "../utils/audio";
 
-interface HomeScreenInterface {
-  playAudio: (clip: string) => void;
-}
-
-const HomeScreen = ({ playAudio }: HomeScreenInterface) => {
+const HomeScreen = () => {
   const handleStartGame = () => {
     const homeScreen = document.querySelector("#home-screen") as HTMLElement;
     homeScreen.classList.add("hide");
