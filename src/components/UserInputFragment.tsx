@@ -46,7 +46,8 @@ const UserInputFragment = ({
     const finishWobble = () => {
       singleBee.classList.remove("wobble");
     };
-    singleBee.addEventListener("transitionend", finishWobble);
+    // { once: true } removes the listener after it runs, so they don't pile up on every hit
+    singleBee.addEventListener("transitionend", finishWobble, { once: true });
 
     switch (true) {
       // Queen Bee increment only if not disabled
@@ -67,7 +68,9 @@ const UserInputFragment = ({
           const finishAnimate = () => {
             queenBeeImpact.classList.remove("animate");
           };
-          queenBeeImpact.addEventListener("transitionend", finishAnimate);
+          queenBeeImpact.addEventListener("transitionend", finishAnimate, {
+            once: true,
+          });
         }
         break;
       // Worker Bee increment only if not disabled
