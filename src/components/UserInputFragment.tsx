@@ -5,11 +5,10 @@ import swatSfx from "../assets/sound/swat.mp3";
 import deadBeeSfx from "../assets/sound/dead_bee.mp3";
 import hitQueenSfx from "../assets/sound/hit_queen.mp3";
 import youWinSfx from "../assets/sound/you_win.mp3";
+import { pauseAudio, playAudio } from "../utils/audio";
 
 interface UserInputFragmentInterface {
   setHitCounter: (value: number) => void;
-  pauseAudio: (clip: string) => void;
-  playAudio: (clip: string) => void;
   queenBeeImpactRef: MutableRefObject<HTMLElement | null>;
   setGameOver: (value: boolean) => void;
   hitCounter: number;
@@ -18,8 +17,6 @@ interface UserInputFragmentInterface {
 
 const UserInputFragment = ({
   setHitCounter,
-  pauseAudio,
-  playAudio,
   queenBeeImpactRef,
   setGameOver,
   hitCounter,

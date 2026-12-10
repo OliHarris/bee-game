@@ -35,29 +35,6 @@ const App = () => {
     SVGInject(document.querySelectorAll("img.svg-inject"));
   }, []);
 
-  // keep one Audio per clip, so pauseAudio stops the clip that is actually playing
-  const audioClipsRef = useRef<{ [clip: string]: HTMLAudioElement }>({});
-  const getAudio = (clip: string) => {
-    if (!audioClipsRef.current[clip]) {
-      audioClipsRef.current[clip] = new Audio(clip);
-    }
-    return audioClipsRef.current[clip];
-  };
-
-  const pauseAudio = (clip: string) => {
-    const audioPause = getAudio(clip);
-    // pause then reset
-    audioPause.pause();
-    audioPause.currentTime = 0;
-  };
-
-  const playAudio = (clip: string) => {
-    const audioPlay = getAudio(clip);
-    // reset then play (ignore the error when pauseAudio interrupts a clip before it starts)
-    audioPlay.currentTime = 0;
-    audioPlay.play().catch(() => {});
-  };
-
   const beeDetails = [
     {
       id: "queen",
@@ -93,7 +70,7 @@ const App = () => {
         <BackgroundHexagonCompositeList orientation="left" />
         <BackgroundHexagonCompositeList orientation="right" />
       </div>
-      <HomeScreen playAudio={playAudio} />
+      <HomeScreen />
       <section id="game-screen" className="page hide">
         <div className="row">
           <div className="small-12 columns">
@@ -109,8 +86,6 @@ const App = () => {
                   {isMobile && (
                     <UserInputFragment
                       setHitCounter={setHitCounter}
-                      pauseAudio={pauseAudio}
-                      playAudio={playAudio}
                       queenBeeImpactRef={queenBeeImpactRef}
                       setGameOver={setGameOver}
                       hitCounter={hitCounter}
@@ -135,8 +110,6 @@ const App = () => {
                   {!isMobile && (
                     <UserInputFragment
                       setHitCounter={setHitCounter}
-                      pauseAudio={pauseAudio}
-                      playAudio={playAudio}
                       queenBeeImpactRef={queenBeeImpactRef}
                       setGameOver={setGameOver}
                       hitCounter={hitCounter}
